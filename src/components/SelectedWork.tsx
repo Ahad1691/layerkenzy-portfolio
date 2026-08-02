@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { accentClass, works, type WorkItem } from "@/data/content";
+import { AutoPlayVideo } from "@/components/AutoPlayVideo";
 import { FadeIn } from "@/components/Motion";
 
 function WorkCard({ item, index }: { item: WorkItem; index: number }) {
@@ -17,20 +17,17 @@ function WorkCard({ item, index }: { item: WorkItem; index: number }) {
         aria-label={`Watch ${item.title}${item.titleItalic ?? ""} on X`}
       >
         <div
-          className={`pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${accent.glow}`}
+          className={`pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${accent.glow}`}
           aria-hidden
         />
-        <Image
-          src={item.thumbnail}
-          alt=""
-          fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-          priority={index < 2}
+        <AutoPlayVideo
+          src={item.mediaSrc}
+          poster={item.thumbnail}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/20 transition-opacity group-hover:from-black/95" />
+        <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black via-black/45 to-black/15 transition-opacity group-hover:from-black/90" />
         <div
-          className={`absolute inset-0 opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-40 ${
+          className={`absolute inset-0 z-[1] opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-35 ${
             item.accent === "coral"
               ? "bg-coral"
               : item.accent === "teal"
@@ -43,9 +40,9 @@ function WorkCard({ item, index }: { item: WorkItem; index: number }) {
           }`}
         />
 
-        <div className="absolute inset-0 flex flex-col p-5 md:p-6">
+        <div className="absolute inset-0 z-[2] flex flex-col p-5 md:p-6">
           <span
-            className={`w-fit border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] ${accent.badge}`}
+            className={`w-fit border bg-black/40 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] backdrop-blur-sm ${accent.badge}`}
           >
             {item.badge}
           </span>
@@ -54,7 +51,7 @@ function WorkCard({ item, index }: { item: WorkItem; index: number }) {
             <p className={`mb-2 font-mono text-xs ${accent.text}`}>
               # {item.number}
             </p>
-            <h3 className="font-serif text-2xl leading-tight text-foreground md:text-[1.65rem]">
+            <h3 className="font-serif text-2xl leading-tight text-foreground drop-shadow md:text-[1.65rem]">
               {item.title}
               {item.titleItalic ? (
                 <em className="italic">{item.titleItalic}</em>
@@ -62,7 +59,7 @@ function WorkCard({ item, index }: { item: WorkItem; index: number }) {
               {item.titleAfter ?? ""}
             </h3>
             {item.subtitle ? (
-              <p className="mt-2 text-sm text-foreground/55">{item.subtitle}</p>
+              <p className="mt-2 text-sm text-foreground/60">{item.subtitle}</p>
             ) : null}
 
             <div className="mt-5 flex items-end justify-between gap-3 border-t border-white/15 pt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
@@ -104,7 +101,7 @@ export function SelectedWork() {
           </div>
         </FadeIn>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 lg:gap-5">
           {works.map((item, i) => (
             <WorkCard key={item.id} item={item} index={i} />
           ))}

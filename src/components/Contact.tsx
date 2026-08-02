@@ -96,6 +96,16 @@ export function Contact() {
                 X / @{siteConfig.name}
               </a>
             </li>
+            <li>
+              <a
+                href={siteConfig.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-amber"
+              >
+                Telegram / {siteConfig.telegramHandle}
+              </a>
+            </li>
           </ul>
         </FadeIn>
 

@@ -28,15 +28,26 @@ export function Footer() {
           </ul>
         </nav>
 
-        <a
-          href={siteConfig.xUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-teal"
-          aria-label="LayerKenzy on X"
-        >
-          Follow on X ↗
-        </a>
+        <div className="flex flex-wrap items-center gap-5">
+          <a
+            href={siteConfig.xUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-teal"
+            aria-label="LayerKenzy on X"
+          >
+            X ↗
+          </a>
+          <a
+            href={siteConfig.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-amber"
+            aria-label="LayerKenzy on Telegram"
+          >
+            Telegram {siteConfig.telegramHandle}
+          </a>
+        </div>
       </div>
     </footer>
   );

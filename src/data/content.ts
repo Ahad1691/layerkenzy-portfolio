@@ -2,6 +2,8 @@ export const siteConfig = {
   name: "LayerKenzy",
   email: "isthatkenzy@gmail.com",
   xUrl: "https://x.com/LayerKenzy",
+  telegramUrl: "https://t.me/layerkenzy",
+  telegramHandle: "@layerkenzy",
   linkedInUrl: "",
   instagramUrl: "",
   title: "LayerKenzy — Creator, Marketer, Growth",
@@ -95,7 +97,6 @@ export type Accent = "coral" | "amber" | "teal" | "violet" | "gold";
 export type WorkItem = {
   id: string;
   number: string;
-  /** Serif title parts — italicEmphasis gets italic + accent color treatment */
   title: string;
   titleItalic?: string;
   titleAfter?: string;
@@ -106,15 +107,86 @@ export type WorkItem = {
   date: string;
   views?: string;
   videoUrl: string;
+  /** Direct MP4 for muted in-view playback */
+  mediaSrc: string;
   thumbnail: string;
   accent: Accent;
 };
 
-/** Featured films with real X video thumbnails */
+/** Featured films — Opaque, Bitget, Ledger, Crash breakdown, IBW, Aptos */
 export const works: WorkItem[] = [
   {
-    id: "ibw",
+    id: "opaque",
     number: "01",
+    title: "Why should everyone see ",
+    titleItalic: "your balance?",
+    subtitle: "opaque protocol — privacy payments, coming soon",
+    badge: "GTM / CREATIVE",
+    tags: ["PRODUCT STORY", "OPAQUE", "STELLAR"],
+    client: "OPAQUE PROTOCOL",
+    date: "JAN 2026",
+    views: "3.8K VIEWS",
+    videoUrl: "https://x.com/opaque_protocol/status/2017446212996370566?s=20",
+    mediaSrc: "/videos/opaque.mp4",
+    thumbnail:
+      "https://pbs.twimg.com/amplify_video_thumb/2017446078275342336/img/dpOnpDvj4hIRu6B5.jpg",
+    accent: "gold",
+  },
+  {
+    id: "bitget",
+    number: "02",
+    title: "Tokens you own. ",
+    titleItalic: "Clarity you need.",
+    subtitle: "Reserve DTFs on Bitget Wallet",
+    badge: "PAID PARTNERSHIP",
+    tags: ["PRODUCT STORY", "BITGET WALLET"],
+    client: "BITGET WALLET",
+    date: "JUL 2026",
+    views: "2.2K VIEWS",
+    videoUrl: "https://x.com/LayerKenzy/status/2079205386046054439?s=20",
+    mediaSrc: "/videos/bitget.mp4",
+    thumbnail:
+      "https://pbs.twimg.com/amplify_video_thumb/2079205292966035456/img/3e_UANIAsJUo8jw2.jpg",
+    accent: "amber",
+  },
+  {
+    id: "ledger",
+    number: "03",
+    title: "What's mine ",
+    titleItalic: "stays mine",
+    subtitle: "Ledger — protection, control, peace of mind",
+    badge: "PAID PARTNERSHIP",
+    tags: ["CINEMATIC STORY", "LEDGER"],
+    client: "LEDGER",
+    date: "OCT 2025",
+    views: "3.1K VIEWS",
+    videoUrl: "https://x.com/LayerKenzy/status/1976661715090903196?s=20",
+    mediaSrc: "/videos/ledger.mp4",
+    thumbnail:
+      "https://pbs.twimg.com/amplify_video_thumb/1976661616855814144/img/zOV0FeP9SLmfzv_d.jpg",
+    accent: "violet",
+  },
+  {
+    id: "crash",
+    number: "04",
+    title: "The biggest crypto ",
+    titleItalic: "shake-up",
+    titleAfter: " of the month",
+    subtitle: "breaking down what caused the crash",
+    badge: "MARKET STORY",
+    tags: ["BREAKDOWN", "CRYPTO"],
+    client: "LAYERKENZY",
+    date: "OCT 2025",
+    views: "6.6K VIEWS",
+    videoUrl: "https://x.com/LayerKenzy/status/1977046343173783935?s=20",
+    mediaSrc: "/videos/crash.mp4",
+    thumbnail:
+      "https://pbs.twimg.com/amplify_video_thumb/1977046147744075776/img/v7XPs308NY8nus4I.jpg",
+    accent: "coral",
+  },
+  {
+    id: "ibw",
+    number: "05",
     title: "The fever of ",
     titleItalic: "India Blockchain Week",
     subtitle: "creators, builders, founders — one moment",
@@ -124,13 +196,14 @@ export const works: WorkItem[] = [
     date: "NOV 2025",
     views: "6.1K VIEWS",
     videoUrl: "https://x.com/LayerKenzy/status/1990429503995466006?s=20",
+    mediaSrc: "/videos/ibw.mp4",
     thumbnail:
       "https://pbs.twimg.com/amplify_video_thumb/1990429254518259713/img/X07hMW1jb5GvR5qg.jpg",
-    accent: "coral",
+    accent: "teal",
   },
   {
     id: "aptos",
-    number: "02",
+    number: "06",
     title: "Wrapping ",
     titleItalic: "Aptos Zone",
     titleAfter: " at IBW",
@@ -141,41 +214,10 @@ export const works: WorkItem[] = [
     date: "DEC 2025",
     views: "3.3K VIEWS",
     videoUrl: "https://x.com/LayerKenzy/status/1996643949403083131?s=20",
+    mediaSrc: "/videos/aptos.mp4",
     thumbnail:
       "https://pbs.twimg.com/amplify_video_thumb/1996643875038117888/img/jQNnWPud4DvqeDu9.jpg",
-    accent: "teal",
-  },
-  {
-    id: "bitget",
-    number: "03",
-    title: "Tokens you own. ",
-    titleItalic: "Clarity you need.",
-    subtitle: "Reserve DTFs on Bitget Wallet",
-    badge: "PAID PARTNERSHIP",
-    tags: ["PRODUCT STORY", "BITGET WALLET"],
-    client: "BITGET WALLET",
-    date: "JUL 2026",
-    views: "2.2K VIEWS",
-    videoUrl: "https://x.com/LayerKenzy/status/2079205386046054439?s=20",
-    thumbnail:
-      "https://pbs.twimg.com/amplify_video_thumb/2079205292966035456/img/3e_UANIAsJUo8jw2.jpg",
-    accent: "amber",
-  },
-  {
-    id: "ledger",
-    number: "04",
-    title: "What's mine ",
-    titleItalic: "stays mine",
-    subtitle: "Ledger — protection, control, peace of mind",
-    badge: "PAID PARTNERSHIP",
-    tags: ["CINEMATIC STORY", "LEDGER"],
-    client: "LEDGER",
-    date: "OCT 2025",
-    views: "3.1K VIEWS",
-    videoUrl: "https://x.com/LayerKenzy/status/1976661715090903196?s=20",
-    thumbnail:
-      "https://pbs.twimg.com/amplify_video_thumb/1976661616855814144/img/zOV0FeP9SLmfzv_d.jpg",
-    accent: "violet",
+    accent: "gold",
   },
 ];
 

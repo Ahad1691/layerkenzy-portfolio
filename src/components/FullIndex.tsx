@@ -1,13 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { accentClass, works } from "@/data/content";
+import { AutoPlayVideo } from "@/components/AutoPlayVideo";
 import { FadeIn } from "@/components/Motion";
 
 export function FullIndex() {
   const [hovered, setHovered] = useState<string | null>(null);
   const active = works.find((w) => w.id === hovered) ?? null;
+  const preview = active ?? works[0];
 
   return (
     <section
@@ -47,7 +48,7 @@ export function FullIndex() {
                         № {item.number}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-serif text-3xl leading-tight text-foreground transition-colors group-hover:text-foreground md:text-4xl lg:text-[2.6rem]">
+                        <h3 className="font-serif text-3xl leading-tight text-foreground md:text-4xl lg:text-[2.6rem]">
                           {item.title}
                           {item.titleItalic ? (
                             <em className={`italic ${accent.text}`}>
@@ -71,14 +72,11 @@ export function FullIndex() {
                           </span>
                         </div>
 
-                        {/* Mobile thumbnail */}
                         <div className="relative mt-5 aspect-video overflow-hidden sm:hidden">
-                          <Image
-                            src={item.thumbnail}
-                            alt=""
-                            fill
-                            className="object-cover"
-                            sizes="100vw"
+                          <AutoPlayVideo
+                            src={item.mediaSrc}
+                            poster={item.thumbnail}
+                            className="h-full w-full object-cover"
                           />
                         </div>
                       </div>
@@ -89,26 +87,24 @@ export function FullIndex() {
             })}
           </ul>
 
-          {/* Desktop hover preview */}
           <div className="pointer-events-none sticky top-28 hidden h-fit lg:block">
             <div
               className={`relative aspect-[3/4] overflow-hidden border border-border bg-surface transition-opacity duration-300 ${
-                active ? "opacity-100" : "opacity-40"
+                active ? "opacity-100" : "opacity-50"
               }`}
             >
-              {(active ?? works[0]) && (
-                <Image
-                  src={(active ?? works[0]).thumbnail}
-                  alt=""
-                  fill
-                  className="object-cover"
-                  sizes="320px"
+              {preview ? (
+                <AutoPlayVideo
+                  key={preview.id}
+                  src={preview.mediaSrc}
+                  poster={preview.thumbnail}
+                  className="h-full w-full object-cover"
                 />
-              )}
+              ) : null}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
               <p className="absolute bottom-4 left-4 right-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                 {active
-                  ? `${active.client} · hover preview`
+                  ? `${active.client} · preview`
                   : "Hover a title to preview"}
               </p>
             </div>
