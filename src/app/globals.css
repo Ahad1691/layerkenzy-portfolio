@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #f4f1ec;
+  --muted: #8a8680;
+  --border: #1c1c1c;
+  --surface: #0d0d0d;
+  --coral: #d14d32;
+  --amber: #e8a838;
+  --teal: #2db39e;
+  --violet: #a78bfa;
+  --gold: #d4af6a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-coral: var(--coral);
+  --color-amber: var(--amber);
+  --color-teal: var(--teal);
+  --color-violet: var(--violet);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--coral);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 1px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.font-serif {
+  font-family: var(--font-instrument), ui-serif, Georgia, serif;
+}
+
+.font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
