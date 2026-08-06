@@ -54,14 +54,15 @@ export function Hero() {
     >
       <div className="absolute inset-0 z-0" aria-hidden>
         <HeroVideo />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/35" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-background/40" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(5,5,5,0.55)_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/75 via-background/25 to-background/50" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,5,5,0.25)_0%,rgba(5,5,5,0.65)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-background via-background/70 to-transparent" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
         <motion.p
-          className="font-serif text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.95] tracking-tight text-foreground"
+          className="font-serif text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.95] tracking-tight text-foreground drop-shadow-[0_2px_24px_rgba(0,0,0,0.75)]"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -70,7 +71,7 @@ export function Hero() {
         </motion.p>
 
         <motion.h1
-          className="mx-auto mt-4 max-w-2xl font-serif text-xl leading-snug tracking-tight text-foreground/90 sm:mt-5 sm:text-2xl md:text-[1.75rem]"
+          className="mx-auto mt-4 max-w-2xl font-serif text-xl leading-snug tracking-tight text-foreground drop-shadow-[0_2px_18px_rgba(0,0,0,0.7)] sm:mt-5 sm:text-2xl md:text-[1.75rem]"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
@@ -80,7 +81,7 @@ export function Hero() {
         </motion.h1>
 
         <motion.p
-          className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-base"
+          className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-foreground/70 drop-shadow-[0_1px_12px_rgba(0,0,0,0.8)] sm:text-base"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
