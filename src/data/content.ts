@@ -24,6 +24,15 @@ export const brands = [
   "Indian Blockchain Week",
 ] as const;
 
+/** Floating “Trusted by” row in the hero */
+export const trustedBrands = [
+  "Bitget Wallet",
+  "Tangem",
+  "Bybit",
+  "Stellar",
+  "Aptos",
+] as const;
+
 export const skills = [
   "Social Media Management",
   "Growth Marketing",
@@ -113,11 +122,27 @@ export type WorkItem = {
   accent: Accent;
 };
 
-/** Featured films — Opaque, Bitget, Ledger, Crash breakdown, IBW, Aptos */
+/** Featured films — Bybit merch first, then Opaque, Bitget, Ledger, Crash, IBW, Aptos */
 export const works: WorkItem[] = [
   {
-    id: "opaque",
+    id: "bybit-merch",
     number: "01",
+    title: "The merch box ",
+    titleItalic: "finally landed",
+    subtitle: "Bybit hoodie, cap, mug — and a lot of good memories",
+    badge: "CREATOR DROP",
+    tags: ["LIFESTYLE", "BYBIT"],
+    client: "BYBIT",
+    date: "AUG 2026",
+    videoUrl: "https://x.com/LayerKenzy/status/2084649825774305602?s=20",
+    mediaSrc: "/videos/bybit-merch.mp4",
+    thumbnail:
+      "https://pbs.twimg.com/amplify_video_thumb/2084649671428132864/img/2zLGVf45N_ks3_64.jpg",
+    accent: "amber",
+  },
+  {
+    id: "opaque",
+    number: "02",
     title: "Why should everyone see ",
     titleItalic: "your balance?",
     subtitle: "opaque protocol — privacy payments, coming soon",
@@ -134,7 +159,7 @@ export const works: WorkItem[] = [
   },
   {
     id: "bitget",
-    number: "02",
+    number: "03",
     title: "Tokens you own. ",
     titleItalic: "Clarity you need.",
     subtitle: "Reserve DTFs on Bitget Wallet",
@@ -151,7 +176,7 @@ export const works: WorkItem[] = [
   },
   {
     id: "ledger",
-    number: "03",
+    number: "04",
     title: "What's mine ",
     titleItalic: "stays mine",
     subtitle: "Ledger — protection, control, peace of mind",
@@ -168,7 +193,7 @@ export const works: WorkItem[] = [
   },
   {
     id: "crash",
-    number: "04",
+    number: "05",
     title: "The biggest crypto ",
     titleItalic: "shake-up",
     titleAfter: " of the month",
@@ -186,7 +211,7 @@ export const works: WorkItem[] = [
   },
   {
     id: "ibw",
-    number: "05",
+    number: "06",
     title: "The fever of ",
     titleItalic: "India Blockchain Week",
     subtitle: "creators, builders, founders — one moment",
@@ -203,7 +228,7 @@ export const works: WorkItem[] = [
   },
   {
     id: "aptos",
-    number: "06",
+    number: "07",
     title: "Wrapping ",
     titleItalic: "Aptos Zone",
     titleAfter: " at IBW",

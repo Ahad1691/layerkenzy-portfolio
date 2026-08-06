@@ -1,3 +1,4 @@
+import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { Approach } from "@/components/Approach";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -11,9 +12,10 @@ import { SideRail } from "@/components/SideRail";
 export default function Home() {
   return (
     <>
+      <AnimatedBackground />
       <SideRail />
       <Navbar />
-      <main>
+      <main className="relative z-[2]">
         <Hero />
         <SelectedWork />
         <FullIndex />
@@ -21,7 +23,9 @@ export default function Home() {
         <Services />
         <Contact />
       </main>
-      <Footer />
+      <div className="relative z-[2]">
+        <Footer />
+      </div>
     </>
   );
 }
