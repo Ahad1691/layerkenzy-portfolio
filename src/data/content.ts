@@ -13,6 +13,8 @@ export const siteConfig = {
 };
 
 export const brands = [
+  "Cineflicks",
+  "Nowory",
   "Bitget Wallet",
   "Stellar",
   "Aptos",
@@ -113,11 +115,45 @@ export type WorkItem = {
   accent: Accent;
 };
 
-/** Featured films — Opaque, Bitget, Ledger, Crash breakdown, IBW, Aptos */
+/** Featured films — Cineflicks, Nowory, Opaque, Bitget, Ledger, Crash breakdown, IBW, Aptos */
 export const works: WorkItem[] = [
   {
-    id: "opaque",
+    id: "cineflicks",
     number: "01",
+    title: "Watch content. ",
+    titleItalic: "Earn tokens.",
+    subtitle: "Cineflicks — streaming that pays you back",
+    badge: "PRODUCT STORY",
+    tags: ["PRODUCT STORY", "CINEFLICKS"],
+    client: "CINEFLICKS",
+    date: "AUG 2026",
+    views: "269 VIEWS",
+    videoUrl: "https://x.com/LayerKenzy/status/2093728540743381038?s=20",
+    mediaSrc: "/videos/cineflicks.mp4",
+    thumbnail:
+      "https://pbs.twimg.com/amplify_video_thumb/2093728429376233472/img/29W8Nk1PboiIZi6W.jpg",
+    accent: "coral",
+  },
+  {
+    id: "nowory",
+    number: "02",
+    title: "Don't judge a project ",
+    titleItalic: "by its token",
+    subtitle: "Nowory — built around Indian crypto users",
+    badge: "PRODUCT STORY",
+    tags: ["PRODUCT STORY", "NOWORY"],
+    client: "NOWORY",
+    date: "AUG 2026",
+    views: "3.7K VIEWS",
+    videoUrl: "https://x.com/LayerKenzy/status/2092997382627787209?s=20",
+    mediaSrc: "/videos/nowory.mp4",
+    thumbnail:
+      "https://pbs.twimg.com/amplify_video_thumb/2092997238515707904/img/hi9t-zlietoRx6Hb.jpg",
+    accent: "teal",
+  },
+  {
+    id: "opaque",
+    number: "03",
     title: "Why should everyone see ",
     titleItalic: "your balance?",
     subtitle: "opaque protocol — privacy payments, coming soon",
@@ -134,7 +170,7 @@ export const works: WorkItem[] = [
   },
   {
     id: "bitget",
-    number: "02",
+    number: "04",
     title: "Tokens you own. ",
     titleItalic: "Clarity you need.",
     subtitle: "Reserve DTFs on Bitget Wallet",
@@ -151,7 +187,7 @@ export const works: WorkItem[] = [
   },
   {
     id: "ledger",
-    number: "03",
+    number: "05",
     title: "What's mine ",
     titleItalic: "stays mine",
     subtitle: "Ledger — protection, control, peace of mind",
@@ -168,7 +204,7 @@ export const works: WorkItem[] = [
   },
   {
     id: "crash",
-    number: "04",
+    number: "06",
     title: "The biggest crypto ",
     titleItalic: "shake-up",
     titleAfter: " of the month",
@@ -186,7 +222,7 @@ export const works: WorkItem[] = [
   },
   {
     id: "ibw",
-    number: "05",
+    number: "07",
     title: "The fever of ",
     titleItalic: "India Blockchain Week",
     subtitle: "creators, builders, founders — one moment",
@@ -203,7 +239,7 @@ export const works: WorkItem[] = [
   },
   {
     id: "aptos",
-    number: "06",
+    number: "08",
     title: "Wrapping ",
     titleItalic: "Aptos Zone",
     titleAfter: " at IBW",
